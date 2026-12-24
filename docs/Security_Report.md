@@ -1,4 +1,3 @@
-
 # EduTrack Learning Management Mini-LMS
 ## Security Assessment and Testing Report
 

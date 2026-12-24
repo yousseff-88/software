@@ -1,4 +1,3 @@
-
 # EduTrack Learning Management Mini-LMS
 ## Generative AI Integration, Prompt Engineering and Evaluation Report
 

@@ -1,4 +1,3 @@
-
 # EduTrack Learning Management Mini-LMS
 ## Team Collaboration, Version Control and CI/CD Report
 

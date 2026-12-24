@@ -42,7 +42,6 @@ Two issues found during verification were corrected. Sign-in now issues a new fo
 
 The repeat run on Linux with SQLite 3.50.4 passed the same 21 tests, five Chrome checks and 110 JMeter samples. The overall mean was 8.2 ms, p95 was 37 ms and the maximum was 148 ms. See evidence/python314 for raw logs. This uses the same Python release as the target Windows machine. No measurements are attributed to that computer. The unified test script skipped the Docker command. A standalone Compose validation, Hadolint and actionlint subsequently passed. These checks are recorded separately in config-checks.txt.
 
-
 ## Third run: Windows verification — 24 December 2026
 
 The project was successfully tested on Windows using Python
