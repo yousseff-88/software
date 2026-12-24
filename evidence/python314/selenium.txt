@@ -1,0 +1,6 @@
+Chrome 145.0.7632.6
+PASS 1   Teacher signs in and changes Maya's mark to 87.
+PASS 2   DB101 class average changes from 80.8 to 81.4.
+PASS 3   Three quiz questions, answer reveal and feedback summary.
+PASS 4   Maya reads 87% and has no grade editor.
+PASS 5   Maya completes Python. Teacher reports stay blocked.

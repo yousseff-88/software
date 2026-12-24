@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<header><div><p class="eyebrow">{{'Teacher' if teacher else 'Student'}} workspace</p>
+<h1>{{'Class overview' if teacher else 'Welcome, ' + g.user.username|capitalize}}</h1></div>
+{% if teacher %}<a class="button" href="/studio">{{icon('ai')}} Teaching tools</a>{% endif %}</header>
+<section class="stats">
+{% set stats = [('people','Students',students),('book','Courses',courses|length),('logo','Enrollments',courses|sum(attribute='enrolled')),('check','Lessons completed',courses|sum(attribute='completed'))] if teacher else [('book','My courses',courses|length),('check','Lessons completed',courses|sum(attribute='completed')),('chart','Courses graded',courses|sum(attribute='marked'))] %}
+{% for symbol,label,num in stats %}<div><span class="badge">{{icon(symbol)}}</span><div><small>{{label}}</small><b>{{num}}</b></div></div>{% endfor %}
+</section>
+<h2>{{'Courses' if teacher else 'My courses'}}</h2>
+<div class="cards">
+{% for c in courses %}
+<a id="course-{{c.id}}" class="card theme{{c.id}}" href="/courses/{{c.id}}">
+<div class="art"><b>{{c.code}}</b><i></i><i></i><i></i></div>
+<div class="pad"><h3>{{c.title}}</h3><small>{{c.topic}}</small>
+<div class="split"><b>{% if teacher %}{{c.enrolled}} enrolled{% else %}{{'Completed' if c.completed else 'Start lesson'}}{% endif %}</b>{{icon('arrow')}}</div></div></a>
+{% else %}<p>Your teacher can enroll you in a course.</p>{% endfor %}
+</div>
+<div class="panels">
+<section class="box"><h2>{{'Average scores' if teacher else 'My grades'}}</h2>
+{% for c in courses %}<div class="bar"><b>{{c.code}}</b><progress aria-label="{{c.title}}" max="100" value="{{c.mean or 0}}"></progress><strong>{{'%g'|format(c.mean) ~ '%' if c.mean is not none else '—'}}</strong></div>{% endfor %}
+{% if teacher %}<a class="textlink" href="/reports">View SQL reports {{icon('arrow')}}</a>{% endif %}</section>
+<section class="box"><h2>Recent activity</h2>
+{% for a in events %}<div class="event"><span class="dot"></span><span>{{a.name if teacher else 'You'}} · {{a.code}}</span>
+<b>{{a.event}}{% if a.new_score is not none %} &nbsp;{{a.old_score ~ ' → ' if a.old_score is not none else ''}}{{a.new_score}}{% endif %}</b></div>
+{% else %}<p>No recorded activity yet.</p>{% endfor %}</section></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{error.name}}{% endblock %}
+{% block layout %}
+<main class="wrap"><section class="box"><p class="eyebrow">EduTrack · {{error.code}}</p>
+<h1>{{error.name}}</h1><p>{{error.description}}</p><a class="textlink" href="/">Return to EduTrack →</a>
+</section></main>
+{% endblock %}

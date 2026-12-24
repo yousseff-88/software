@@ -1,0 +1,9 @@
+Top-level samples only. Redirects are part of Sign in.
+Label              Count   Mean ms   p95 ms  Max ms
+Login form             5      11.4       42      42
+Sign in                5     134.8      173     173
+Dashboard             50       2.8        6       6
+Read lesson           50       2.5        4       7
+Overall              110       9.0       42     173
+Failed samples: 0 of 110
+PASS: zero failed samples and overall p95 at most 1000 ms.

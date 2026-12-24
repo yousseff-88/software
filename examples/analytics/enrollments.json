@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "student_id": 2,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 2,
+    "student_id": 3,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 3,
+    "student_id": 4,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 4,
+    "student_id": 5,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 5,
+    "student_id": 6,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 6,
+    "student_id": 7,
+    "course_id": 1,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 7,
+    "student_id": 2,
+    "course_id": 2,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 8,
+    "student_id": 3,
+    "course_id": 2,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 9,
+    "student_id": 5,
+    "course_id": 2,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 10,
+    "student_id": 8,
+    "course_id": 2,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 11,
+    "student_id": 2,
+    "course_id": 3,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 12,
+    "student_id": 4,
+    "course_id": 3,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 13,
+    "student_id": 6,
+    "course_id": 3,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 14,
+    "student_id": 8,
+    "course_id": 3,
+    "joined_on": "2026-12-20"
+  },
+  {
+    "id": 15,
+    "student_id": 7,
+    "course_id": 3,
+    "joined_on": "2026-12-20"
+  }
+]

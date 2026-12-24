@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Teaching tools{% endblock %}
+{% block content %}
+<header><div><p class="eyebrow">Teacher workspace</p><h1>Teaching tools</h1></div></header>
+<div class="panels studio"><section class="box">
+<form method="post" action="/studio">{{token()}}
+<label>Course<select name="course">{% for c in courses %}<option value="{{c.id}}" {{'selected' if course.id==c.id}}>{{c.title}}</option>{% endfor %}</select></label>
+<label>Task<select name="kind"><option value="quiz">Generate a quiz</option><option value="summary" {{'selected' if kind=='summary'}}>Summarize feedback</option></select></label>
+<label>Source<select name="mode"><option value="offline">Offline · local rules</option>
+<option value="live" {{'disabled' if not ready}} {{'selected' if live and ready}}>GPT API {{'· key required' if not ready}}</option></select></label>
+{% if ready %}<label class="consent"><input type="checkbox" name="consent" value="yes"> For GPT, I checked the chosen course. Its glossary or feedback contains no personal data and may be sent to OpenAI.</label>
+{% else %}<p>Offline mode uses course material on this device. Set OPENAI_API_KEY to enable GPT.</p>{% endif %}
+<button>{{icon('ai')}} Create draft</button></form></section>
+<section class="box result">
+{% if draft %}<p class="eyebrow">{{'GPT API' if live else 'Offline'}} · {{course.code}} · Teacher review</p>
+{% if kind=='quiz' %}<h2>{{course.topic}} quiz</h2>{% for q in draft.questions %}
+<article><b>{{loop.index}}. {{q.question}}</b><ol type="A">{% for option in q.options %}<li>{{option}}</li>{% endfor %}</ol>
+<details><summary>Show answer</summary><p>{{q.options[q.answer]}}</p></details></article>{% endfor %}
+{% else %}<h2>Feedback summary</h2><p>{{draft.observation}}</p><h3>Next step</h3><p>{{draft.next_step}}</p>
+<details><summary>Review {{notes|length}} source notes</summary>{% for note in notes %}<p>{{note}}</p>{% endfor %}</details>{% endif %}
+{% else %}<span class="badge">{{icon('ai')}}</span><h2>Review your draft here</h2>
+<p>Build three questions from the lesson glossary or turn class feedback into a short observation and a next step.</p><p>Check the draft before sharing it. Your gradebook stays unchanged.</p>{% endif %}</section></div>
+{% endblock %}

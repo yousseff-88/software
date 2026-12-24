@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{course.title}}{% endblock %}
+{% block content %}
+<a href="/" class="back">← Overview</a>
+<header><div><p class="eyebrow">{{course.code}} &nbsp; / &nbsp; My lesson</p><h1>{{course.title}}</h1></div></header>
+<div class="panels lesson"><section class="box"><h2>{{course.topic}}</h2>
+{% for term,meaning in terms.items() %}<h3>{{term}}</h3><p>{{meaning}}</p>{% endfor %}
+{% if record.done %}<b class="green">✓ Lesson completed</b>{% else %}
+<form method="post" action="/complete/{{record.id}}">{{token()}}<button>{{icon('check')}} Mark lesson complete</button></form>{% endif %}</section>
+<section class="box"><h2>My grade</h2><h1>{{record.score ~ '%' if record.score is not none else 'Pending'}}</h1>
+<h3>Teacher feedback</h3><p>{{record.feedback or 'No feedback yet.'}}</p></section></div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{course.title}}{% endblock %}
+{% block content %}
+<a href="/" class="back">← Overview</a>
+<header><div><p class="eyebrow">{{course.code}} &nbsp; / &nbsp; Gradebook</p><h1>{{course.title}}</h1></div>
+<a href="/studio?course={{course.id}}" class="button light">{{icon('ai')}} Teaching tools</a></header>
+<section class="box split"><div><h3>Enroll a student</h3><small>{{roster|length}} enrolled · {{course.topic}}</small></div>
+{% if available %}<form class="line" method="post" action="/courses/{{course.id}}/enroll">{{token()}}
+<select name="student" aria-label="Student" required><option value="">Select a student</option>{% for s in available %}<option value="{{s.id}}">{{s.name}}</option>{% endfor %}</select>
+<button>Enroll</button></form>{% else %}<span>Everyone is enrolled.</span>{% endif %}</section>
+<h2>Grades &amp; feedback</h2>
+<div class="box roster">
+{% for r in roster %}<form id="row-{{r.id}}" class="grade" method="post" action="/grades/{{r.id}}">{{token()}}
+<div><h3>{{r.name}}</h3><small class="{{'green' if r.done}}">{{'Completed' if r.done else 'In progress'}}</small></div>
+<label>Score / 100<input type="number" name="score" min="0" max="100" value="{{r.score if r.score is not none else ''}}" placeholder="—" required></label>
+<label>Feedback<textarea rows="2" name="feedback" maxlength="400" placeholder="Suggest a next step">{{r.feedback or ''}}</textarea></label>
+<button>Save</button></form>{% else %}<p>Enroll a student to record the first grade.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+EduTrack local verification | 2026-12-20T13:04:58+02:00
+Linux #1 SMP Fri Nov 20 00:21:14 UTC 2026 | Python 3.14.0 | SQLite 3.50.4
+Python tests  PASS
+SQL, exports and offline examples  PASS
+Selenium 5 checkpoints  PASS
+Local health  PASS
+JMeter 110 requests  PASS
+Docker Compose configuration  SKIPPED - Docker command unavailable

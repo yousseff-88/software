@@ -1,0 +1,9 @@
+Docker Compose version v2.39.4
+PASS compose.yaml
+Haskell Dockerfile Linter 2.12.0
+PASS Dockerfile static check
+1.7.9
+installed by downloading from release page
+built with go1.25.4 compiler for linux/amd64
+PASS GitHub workflow syntax and expressions
+These are configuration checks. No hosted workflow or Docker engine was used.

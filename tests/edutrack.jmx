@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3"><hashTree>
+<TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="EduTrack local student journey" enabled="true">
+<elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variables"><collectionProp name="Arguments.arguments"/></elementProp>
+</TestPlan><hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="5 separate student sessions" enabled="true">
+<stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
+<boolProp name="LoopController.continue_forever">false</boolProp><stringProp name="LoopController.loops">1</stringProp></elementProp>
+<stringProp name="ThreadGroup.num_threads">5</stringProp><stringProp name="ThreadGroup.ramp_time">1</stringProp>
+<boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+</ThreadGroup><hashTree>
+<CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="Session cookies" enabled="true">
+<collectionProp name="CookieManager.cookies"/><boolProp name="CookieManager.clearEachIteration">false</boolProp></CookieManager><hashTree/>
+
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Login form" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+       <collectionProp name="Arguments.arguments"></collectionProp></elementProp>
+      <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+      <stringProp name="HTTPSampler.port">${__P(port,5000)}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/login</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+      <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+    </HTTPSamplerProxy>
+    <hashTree><RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Read form token" enabled="true">
+<stringProp name="RegexExtractor.useHeaders">false</stringProp>
+<stringProp name="RegexExtractor.refname">token</stringProp>
+<stringProp name="RegexExtractor.regex">name="csrf" value="([^"]+)"</stringProp>
+<stringProp name="RegexExtractor.template">$1$</stringProp>
+<stringProp name="RegexExtractor.default">MISSING</stringProp>
+<stringProp name="RegexExtractor.match_number">1</stringProp></RegexExtractor><hashTree/>
+     <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Check page content" enabled="true">
+      <collectionProp name="Asserion.test_strings"><stringProp name="1">Welcome back</stringProp></collectionProp>
+      <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+      <intProp name="Assertion.test_type">16</intProp>
+     </ResponseAssertion><hashTree/>
+    </hashTree>
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Sign in" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+       <collectionProp name="Arguments.arguments"><elementProp name="username" elementType="HTTPArgument">
+             <boolProp name="HTTPArgument.always_encode">true</boolProp>
+             <stringProp name="Argument.value">maya</stringProp>
+             <stringProp name="Argument.metadata">=</stringProp>
+             <stringProp name="Argument.name">username</stringProp></elementProp><elementProp name="password" elementType="HTTPArgument">
+             <boolProp name="HTTPArgument.always_encode">true</boolProp>
+             <stringProp name="Argument.value">Learn123!</stringProp>
+             <stringProp name="Argument.metadata">=</stringProp>
+             <stringProp name="Argument.name">password</stringProp></elementProp><elementProp name="csrf" elementType="HTTPArgument">
+             <boolProp name="HTTPArgument.always_encode">true</boolProp>
+             <stringProp name="Argument.value">${token}</stringProp>
+             <stringProp name="Argument.metadata">=</stringProp>
+             <stringProp name="Argument.name">csrf</stringProp></elementProp></collectionProp></elementProp>
+      <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+      <stringProp name="HTTPSampler.port">${__P(port,5000)}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/login</stringProp>
+      <stringProp name="HTTPSampler.method">POST</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+      <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+     <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Check page content" enabled="true">
+      <collectionProp name="Asserion.test_strings"><stringProp name="1">My courses</stringProp></collectionProp>
+      <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+      <intProp name="Assertion.test_type">16</intProp>
+     </ResponseAssertion><hashTree/>
+    </hashTree><LoopController guiclass="LoopControlPanel" testclass="LoopController" testname="Ten visits" enabled="true"><stringProp name="LoopController.loops">10</stringProp><boolProp name="LoopController.continue_forever">false</boolProp></LoopController><hashTree>
+<ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Short pause" enabled="true"><stringProp name="ConstantTimer.delay">100</stringProp></ConstantTimer><hashTree/>
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Dashboard" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+       <collectionProp name="Arguments.arguments"></collectionProp></elementProp>
+      <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+      <stringProp name="HTTPSampler.port">${__P(port,5000)}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+      <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+     <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Check page content" enabled="true">
+      <collectionProp name="Asserion.test_strings"><stringProp name="1">My courses</stringProp></collectionProp>
+      <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+      <intProp name="Assertion.test_type">16</intProp>
+     </ResponseAssertion><hashTree/>
+    </hashTree>
+    <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Read lesson" enabled="true">
+      <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+       <collectionProp name="Arguments.arguments"></collectionProp></elementProp>
+      <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+      <stringProp name="HTTPSampler.port">${__P(port,5000)}</stringProp>
+      <stringProp name="HTTPSampler.protocol">http</stringProp>
+      <stringProp name="HTTPSampler.path">/courses/1</stringProp>
+      <stringProp name="HTTPSampler.method">GET</stringProp>
+      <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+      <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+      <stringProp name="HTTPSampler.connect_timeout">5000</stringProp>
+      <stringProp name="HTTPSampler.response_timeout">10000</stringProp>
+    </HTTPSamplerProxy>
+    <hashTree>
+     <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Check page content" enabled="true">
+      <collectionProp name="Asserion.test_strings"><stringProp name="1">Relational keys</stringProp></collectionProp>
+      <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+      <intProp name="Assertion.test_type">16</intProp>
+     </ResponseAssertion><hashTree/>
+    </hashTree></hashTree></hashTree></hashTree></hashTree></jmeterTestPlan>

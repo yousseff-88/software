@@ -1,0 +1,32 @@
+EduTrack   |   CCAS.4.3   |   Project 4
+
+1. Extract the full ZIP to a new folder on your computer. Never run files in the ZIP.
+2. Double-click START_WINDOWS.bat in this folder. Use Python 3.12, 3.13 or 3.14.
+   The launcher creates a local .venv, sets up pip there, installs the packages,
+   runs 21 tests on the first start and opens http://127.0.0.1:5000/
+   Keep the black terminal window open. No Docker or global pip command is needed.
+3. Use teacher and Teach123! to open Database Systems and change Maya's 84 to 87.
+   Save the row. Return to Overview. The average should be 81.4%.
+4. Use the sign-out arrow. Sign in as maya with Learn123! and check her grade.
+   Press Ctrl+C in the terminal to stop. Marks remain in data/edutrack.sqlite.
+5. Double-click RUN_ALL_TESTS.bat. The first run needs internet, Chrome and Java.
+   It installs Selenium in the project environment. It can download a browser
+   driver and a verified copy of JMeter 5.6.3 into a local cache.
+   Open the newest out/checks-.../RESULTS.txt to see the actual results.
+
+More checks
+  CHECK_DOCKER.bat runs a container after Docker Desktop starts. Stop the app first.
+  Docker setup: https://docs.docker.com/desktop/setup/install/windows-install/
+  CHECK_GPT.bat prompts privately for an API key. Only typing YES authorizes two
+  potentially billable requests using fictional course records. Inspect
+  out/live-prompts.json with the rubric in docs/Prompt_Log.md.
+
+If setup fails, review out/setup.txt. Open CMD in this folder and run
+  python -m pip --version
+  python start_local.py --setup-only
+The second command can work even when the first fails. If your Python lacks
+the venv or ensurepip module, repair the installation through the official
+Python installer and include pip. No change to the Windows PATH is required
+when the python command already works.
+
+Use fictional data only. See README.md for manual setup, Linux and macOS.

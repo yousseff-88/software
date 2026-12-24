@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<header><div><p class="eyebrow">Student performance</p><h1>SQL reports</h1></div>
+<a class="button" href="/export">{{icon('download')}} Export CSV + JSON</a></header>
+<p>Ungraded work is excluded from averages. The export omits names, accounts and feedback.</p>
+<div class="panels reports">{% for title,(heads,rows) in sections %}<section class="box"><h2>{{title}}</h2>
+<table><thead><tr>{% for head in heads %}<th>{{head|capitalize}}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for val in row %}<td>{{val if val is not none else '—'}}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{heads|length}}">No matches.</td></tr>{% endfor %}</tbody></table></section>{% endfor %}</div>
+{% endblock %}

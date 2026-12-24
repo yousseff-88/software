@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block layout %}
+<main class="login"><section class="welcome">{{brand()}}
+<div><p class="eyebrow">Learning workspace</p><h1>Every lesson<br>leaves a mark.</h1>
+<p>Keep courses, feedback and progress in one place.</p></div>
+<div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+<section class="signin"><form method="post">{{token()}}<h1>Welcome back</h1><p>Sign in to EduTrack to continue.</p>{{notices()}}
+<label>Username<input name="username" required autocomplete="username" placeholder="Enter your username"></label>
+<label>Password<input name="password" required type="password" autocomplete="current-password" placeholder="Enter your password"></label>
+<button>Sign in {{icon('arrow')}}</button><details><summary>Classroom demo accounts</summary>
+<p>Teacher &nbsp; <code>teacher</code> / <code>Teach123!</code></p>
+<p>Student &nbsp; <code>maya</code> / <code>Learn123!</code></p></details></form></section></main>
+{% endblock %}

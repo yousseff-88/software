@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "code": "DB101",
+    "title": "Database Systems",
+    "topic": "Relational keys"
+  },
+  {
+    "id": 2,
+    "code": "SE201",
+    "title": "Software Engineering",
+    "topic": "Working in Scrum"
+  },
+  {
+    "id": 3,
+    "code": "PY102",
+    "title": "Python Basics",
+    "topic": "Program building blocks"
+  },
+  {
+    "id": 4,
+    "code": "DA210",
+    "title": "Data Analytics",
+    "topic": "Descriptive statistics"
+  }
+]
