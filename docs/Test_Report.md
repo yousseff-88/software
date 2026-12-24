@@ -42,7 +42,6 @@ Two issues found during verification were corrected. Sign-in now issues a new fo
 
 The repeat run on Linux with SQLite 3.50.4 passed the same 21 tests, five Chrome checks and 110 JMeter samples. The overall mean was 8.2 ms, p95 was 37 ms and the maximum was 148 ms. See evidence/python314 for raw logs. This uses the same Python release as the target Windows machine. No measurements are attributed to that computer. The unified test script skipped the Docker command. A standalone Compose validation, Hadolint and actionlint subsequently passed. These checks are recorded separately in config-checks.txt.
 
-
 ## Third run: Windows verification — 24 December 2026
 
 The project was successfully tested on Windows using Python
@@ -164,3 +163,138 @@ readiness or comprehensive penetration-testing coverage.
 
 These paths refer to locally generated evidence on the
 Windows test machine.
+
+---
+
+## Final verification update - 24 December 2026
+
+### GitHub collaboration and continuous integration
+
+The second collaborative pull request has now been completed.
+
+| Verification item | Result |
+|---|---|
+| Feature branch | feature/testing-documentation |
+| Pull request | PR #2 |
+| Documentation commit | a06e73f |
+| Collaborator | youssefhossam5805-eng |
+| Review approval | Completed before merging |
+| Automated CI checks | Passed |
+| Merge commit | 685ba61 |
+| Pull request status | Merged and closed |
+
+Pull request evidence:
+
+https://github.com/yousseff-88/software/pull/2
+
+Continuous integration evidence:
+
+https://github.com/yousseff-88/software/actions
+
+This update supersedes the earlier statement that the
+second collaborative pull request was still planned.
+
+The approval concerned the documentation changes and
+does not represent an independent review of the entire
+application codebase.
+
+### Additional Docker monitoring verification
+
+The Docker application was successfully built and started
+on Windows using the Python 3.14 base image.
+
+| Verification item | Observed result |
+|---|---|
+| Container | manual_source-web-1 |
+| Service | web |
+| Container health | Healthy |
+| Database | Ready |
+| Health endpoint | HTTP 200 |
+| Unauthenticated home request | HTTP 302 |
+| Unauthenticated reports request | HTTP 302 |
+| Login redirection | Passed |
+| Application logging | Verified |
+
+The health endpoint returned:
+
+    {"database":"ready","status":"ok"}
+
+Seven request log entries were examined.
+
+| Monitoring metric | Result |
+|---|---:|
+| Observed requests | 7 |
+| Minimum processing time | 0.7 ms |
+| Mean processing time | 1.49 ms |
+| Maximum processing time | 3.3 ms |
+| Observed HTTP 500 responses | 0 |
+
+These measurements represent a small local monitoring
+sample and are separate from the JMeter performance test.
+
+### Monitoring evidence
+
+- evidence/docker-status.txt
+- evidence/health-check.txt
+- evidence/authentication-check.txt
+- evidence/monitoring-logs.txt
+
+Additional documentation:
+
+- docs/Monitoring_Report.md
+- docs/SQA_Plan.md
+- docs/Agile_Scrum_Plan.md
+- docs/Security_Report.md
+- docs/Team_and_CI.md
+- docs/Prompt_Log.md
+
+### Final verification summary
+
+| Testing or verification activity | Status |
+|---|---|
+| Unit testing | PASS - 5/5 |
+| Integration testing | PASS - 6/6 |
+| Security testing | PASS - 7/7 |
+| System testing | PASS - 2/2 |
+| Automated acceptance testing | PASS - 1/1 |
+| Total automated Python tests | PASS - 21/21 |
+| Selenium browser testing | PASS - 5/5 |
+| Windows JMeter performance testing | PASS - 110/110 |
+| Manual functional testing | Completed |
+| CSV and JSON export verification | Completed |
+| Docker runtime verification | PASS |
+| Docker health monitoring | PASS |
+| Application logging | Verified |
+| GitHub Actions | PASS |
+| Collaborative pull request approval | Completed |
+| Live GPT API evaluation | Pending |
+
+### Remaining limitations
+
+Live GPT API verification remains pending because usable
+API credits were unavailable during the verification attempt.
+
+Offline generation and simulated API tests passed but do
+not establish successful live GPT output.
+
+The project has not undergone comprehensive independent
+penetration testing or production deployment.
+
+External monitoring dashboards, automated alerts and
+long-term availability measurements are not implemented.
+
+A tagged release artifact has not yet been verified.
+
+Formal instructor acceptance remains pending.
+
+### Final conclusion
+
+The observed verification results demonstrate that the
+EduTrack application satisfies the tested functional,
+database, security and local performance requirements.
+
+The project also demonstrates collaborative GitHub
+development, automated continuous integration,
+containerized execution and basic application monitoring.
+
+All outstanding limitations are documented transparently.

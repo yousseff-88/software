@@ -1,0 +1,2 @@
+NAME                  IMAGE                                                                     COMMAND           SERVICE   CREATED         STATUS                   PORTS
+manual_source-web-1   sha256:1511a17983151772e9ff43632a8668fc70152716a02347976a3661be033d951f   "python app.py"   web       5 minutes ago   Up 2 minutes (healthy)   127.0.0.1:5000->5000/tcp
