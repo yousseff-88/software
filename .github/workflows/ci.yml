@@ -1,0 +1,53 @@
+
+name: EduTrack CI and delivery
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install dependencies and run local checks
+        run: |
+          python -m pip install -r requirements-test.txt
+          python -m unittest discover -s tests -v
+          python practice.py
+      - name: Verify both roles with Selenium
+        run: python tests/ui_selenium.py
+      - name: Build and smoke test the local container
+        run: |
+          docker compose up -d --build --wait --wait-timeout 100
+          curl -fsS http://127.0.0.1:5000/health
+      - name: Test five local sessions with JMeter
+        run: |
+          curl -fsSL --retry 2 https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o jmeter.tgz
+          echo "5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083  jmeter.tgz" | sha512sum -c -
+          tar -xzf jmeter.tgz
+          apache-jmeter-5.6.3/bin/jmeter -n -t tests/edutrack.jmx -l out/load.jtl
+          python tests/check_load.py out/load.jtl
+      - name: Collect load evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-results
+          path: out/load.jtl
+      - name: Stop the test container
+        if: always()
+        run: docker compose down
+      - name: Package tested source for a tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: git archive --format=zip --prefix=EduTrack/ --output=out/EduTrack-release.zip HEAD
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: EduTrack-release
+          path: out/EduTrack-release.zip
