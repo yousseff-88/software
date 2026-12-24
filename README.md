@@ -1,4 +1,3 @@
-
 # EduTrack Learning Management Mini-LMS
 
 **CCAS.4.3 Software Engineering**
@@ -1421,7 +1420,6 @@ Live GPT API evaluation remains pending.
 
 These results apply to the tested classroom
 environment and do not establish production readiness.
-
 
 **Project:** EduTrack Learning Management Mini-LMS
 
