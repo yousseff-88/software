@@ -102,3 +102,29 @@ With Docker Compose installed and port 5000 free, run `docker compose up --build
 - If RIGHT JOIN fails, check `python -c "import sqlite3; print(sqlite3.sqlite_version)"`. Use a Python installation with SQLite 3.39 or newer.
 - A new session secret is generated at restart. Sign in again after restarting and refresh an expired form.
 - For GitHub teamwork see `docs/Team_and_CI.md`. The archive contains local Git history. Real pull requests, team approval and hosted Actions results require your own repository.
+- 
+## Continuous Integration and Quality Assurance
+
+EduTrack uses GitHub Actions to automatically verify
+the application and its quality requirements.
+
+The CI pipeline includes:
+
+- Python automated testing
+- Selenium user interface testing
+- Docker container verification
+- JMeter performance testing
+- Automated collection of test evidence
+
+The first GitHub Actions workflow completed successfully
+on December 24, 2026, in 1 minute and 16 seconds.
+
+## Git Branching Strategy
+
+- main: Stable project version.
+- feature/*: New features and improvements.
+- fix/*: Bug fixes and security improvements.
+
+Changes should be reviewed through pull requests
+before being merged into the main branch.
+
