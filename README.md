@@ -1,130 +1,1450 @@
+
 # EduTrack Learning Management Mini-LMS
 
-CCAS.4.3 Software Engineering • Project 4 • Online Learning and Student Performance
+**CCAS.4.3 Software Engineering**
+**Project 4: Online Learning and Student Performance**
+**Academic Year: 2026/2027**
+**Version: 1.0**
 
-EduTrack lets a teacher record a mark and feedback, then lets the right student read them. It starts with eight fictional students, four courses, fifteen enrollments and fourteen grades. Each course has one short lesson. There is one current whole-number mark out of 100 per enrollment. Teachers can enroll existing students in the supplied courses. This local classroom project uses public sample credentials. Keep it on your computer and use fictional records.
+---
 
-## Windows shortcuts
+## 1. Project Overview
 
-- Double-click START_WINDOWS.bat to launch with a project-local Python environment. The first run collects 21 checks and setup notes in out/setup.txt.
-- RUN_ALL_TESTS.bat runs the full verification. It needs internet for downloads, Chrome and Java. Results appear under out/checks-*/RESULTS.txt.
-- CHECK_DOCKER.bat starts a separate Compose project to verify the container. Close the running app first.
-- CHECK_GPT.bat offers a live evaluation with two potentially billable calls after confirmation. No key is stored in the source.
-- See evidence/python314 for a second Linux run with Python 3.14.0. Docker configuration checks are separate from runtime evidence.
+EduTrack is a web-based Learning Management System
+designed to support online learning, student performance
+tracking, academic assessment and teacher feedback.
 
-## First run
+The project demonstrates practical software engineering
+concepts through a functional educational application.
 
-Use Python 3.12, 3.13 or 3.14 with SQLite 3.39+. Extract the whole archive first.
+It combines relational databases, web development,
+Generative AI integration, software testing, security,
+Agile planning, version control, continuous integration,
+containerization and application monitoring.
 
-On Windows, double-click `START_WINDOWS.bat`. The complete distribution includes offline packages for ordinary 64-bit Windows CPython 3.12 to 3.14. The script tries pip online if those packages do not match. If double-clicking is unavailable, open Command Prompt in this folder and run
+The application is intended for academic demonstration
+using fictional student information.
 
-```bat
-python -m venv .venv
-.venv\Scripts\activate.bat
-python -m pip install -r requirements.txt
-python app.py
-```
+---
 
-On Linux or macOS, use Terminal in the folder
+## 2. Project Status
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python app.py
-```
-
-Visit [the local site](http://127.0.0.1:5000/). Keep the terminal open. Stop with Ctrl+C. In a later terminal activate the same environment before running Python commands. After using the Windows launcher, you can use `.venv\Scripts\activate.bat` from Command Prompt.
-
-| Role | Username | Password | First task |
-|---|---|---|---|
-| Teacher | teacher | Teach123! | Open Database Systems and give Maya 87. |
-| Student | maya | Learn123! | Find the new mark. Open Python Basics and mark the lesson complete. |
-| Student without enrollment | hana | Learn123! | First enroll Hana in Data Analytics from the teacher account. |
-
-The other student usernames are omar, lina, youssef, nora, adam and salma. Use the same demo student password. Sign out with the arrow by the account name before switching identities.
-
-## How the pieces fit together
-
-| File | Where to start |
+| Component | Status |
 |---|---|
-| app.py | Read home, course, grade and complete. Each route handles one URL. |
-| database.py | Follow setup, save_grade, log_event and export_zip. |
-| sql/schema.sql | See the six tables, references and duplicate protection. |
-| sql/reports.sql | Run the four reporting queries with `python practice.py`. |
-| lessons.py | Change glossary entries here. Keep four terms per course. Course metadata is copied on the first start. |
-| templates and static | HTML displays the data. CSS controls layout. DM Sans is bundled with its OFL license. |
-| assistant.py | Read PROMPTS, local_quiz, local_summary, generate and validate. |
-| tests | Python checks, Chrome browser test, JMeter plan and result checker. |
-| evidence and examples | Original run logs, fictional SQL results, prompt examples and analytics exports. |
-| docs | ER diagram, test report, security report, prompt log and team instructions. |
+| Application Development | Completed |
+| Relational Database | Completed |
+| SQL Queries and Reports | Completed |
+| Student Dashboard | Verified |
+| Teacher Dashboard | Verified |
+| Grade Management | Verified |
+| Learning Activity Tracking | Verified |
+| CSV and JSON Export | Verified |
+| GPT API Integration | Implemented |
+| Offline Generation | Verified |
+| Simulated GPT Testing | Passed |
+| Live GPT Verification | Pending |
+| Automated Python Testing | 21/21 Passed |
+| Security Testing | 7/7 Passed |
+| Selenium Testing | 5 Checkpoints Passed |
+| JMeter Testing | 110 Samples |
+| GitHub Repository | Published |
+| Feature Branching | Verified |
+| Pull Requests | 2 Merged |
+| Collaborator Approval | Verified in PR #2 |
+| GitHub Actions | Passed |
+| Docker Deployment | Verified Locally |
+| Health Monitoring | Verified |
+| Application Logging | Verified |
+| Agile and Scrum Planning | Documented |
+| Software Quality Assurance | Documented |
+| Production Deployment | Not Implemented |
+| Tagged Release | Not Yet Verified |
 
-Only the first launch seeds `data/edutrack.sqlite`. To rehearse from scratch, stop the server and rename that file to an unused backup name before restarting. Keep the backup. To avoid changing anything, `python practice.py` uses a separate temporary database. It prints SQL results and writes examples to `out/`.
+The seven security tests are included in the
+21 automated Python tests.
 
-## Quiz generator and feedback summary
+Live GPT verification remains pending because
+usable API credits were unavailable.
 
-Sign in as teacher, open Teaching tools, choose a course and a task, then click Create draft. Offline mode rearranges glossary terms and counts repeated notes. No network call or key is needed. The GPT option uses the OpenAI Responses API through Python's standard library.
+---
 
-For live use, stop the running server, then run `python gpt_demo.py`. Enter your own key privately when prompted. Choose GPT API, check the material for personal details, confirm consent and submit. These calls can cost money. The model defaults to `gpt-5.4-mini`. You can override `OPENAI_MODEL` in the process environment. Keep credentials out of code, screenshots, commits and chat. A provider error never silently becomes an offline answer.
+## 3. Project Objectives
 
-To log two real examples, run `python gpt_demo.py --log`. Confirm only if you accept two API calls. Use the generated `out/live-prompts.json` and the rubric in `docs/Prompt_Log.md`. The supplied logs are offline examples. The integration tests simulate the provider. Real model quality is still unverified.
+- Develop a functional learning management system.
+- Manage students, courses and enrollments.
+- Record academic grades and teacher feedback.
+- Track student learning activities.
+- Generate academic performance reports.
+- Demonstrate relational database operations.
+- Export structured data for Big Data analysis.
+- Integrate Generative AI teaching tools.
+- Apply Agile and Scrum planning practices.
+- Demonstrate collaborative version control.
+- Implement automated software testing.
+- Apply defensive security controls.
+- Demonstrate CI and container deployment.
+- Monitor application health and request activity.
 
-## Run the checks
+---
 
-From an activated environment in the project folder
+## 4. Main Features
 
-```sh
-python -m unittest discover -s tests -v
-python -m pip install -r requirements-test.txt
-python tests/ui_selenium.py
-```
+### Teacher Features
 
-The browser script needs Chrome and a compatible driver. Selenium Manager can obtain a driver when internet access is available. Set CHROME_BINARY and CHROMEDRIVER to the absolute paths of compatible binaries if needed. Tests use temporary databases. Do not use Python's -O option, which disables browser assertions.
+- Secure teacher authentication.
+- Teacher dashboard.
+- View available courses.
+- View enrolled students.
+- Manage student enrollments.
+- Record and update academic grades.
+- Provide written feedback.
+- View academic performance reports.
+- Export analytics in CSV and JSON.
+- Generate educational quiz drafts.
+- Generate feedback summaries.
 
-For JMeter, leave `python app.py` running at the default port. Install Java and Apache JMeter 5.6.3. Use a second terminal with JMeter's bin folder on PATH in this directory. Use a fresh file name each time.
+### Student Features
 
-```sh
-jmeter -n -t tests/edutrack.jmx -l my-run.jtl
-python tests/check_load.py my-run.jtl
-```
+- Secure student authentication.
+- Personalized student dashboard.
+- View enrolled courses.
+- Access learning material.
+- View academic grades.
+- Read teacher feedback.
+- Mark lessons as completed.
+- Track learning progress.
 
-On Windows the command may be `jmeter.bat`. The plan runs only on 127.0.0.1. Check the included results without installing JMeter using `python tests/check_load.py evidence/load.jtl`.
+### System Features
 
-## Docker and monitoring
+- Relational database management.
+- Role-based access control.
+- Grade history recording.
+- Database integrity constraints.
+- Automated testing.
+- Containerized execution.
+- Health monitoring.
+- Application request logging.
 
-With Docker Compose installed and port 5000 free, run `docker compose up --build -d`, then `docker compose ps`. Visit the same local address and [health check](http://127.0.0.1:5000/health). Follow logs with `docker compose logs -f web`. Press Ctrl+C to leave the log viewer. Run `docker compose down` to stop the container. The named classroom volume keeps its own database separate from the desktop launch. Docker and the hosted workflow were not run here.
+---
 
-## Common fixes
+## 5. Technology Stack
 
-- If `py` is missing, install Python with its launcher, or use `python` in place of `py -3`.
-- If Flask is missing, use `python -m pip install -r requirements.txt` after activating the environment.
-- If port 5000 is busy, stop the first copy. Alternatively run `set PORT=5050` in Windows Command Prompt before `python app.py` and use http://127.0.0.1:5050/. Use `-Jport=5050` with JMeter.
-- If RIGHT JOIN fails, check `python -c "import sqlite3; print(sqlite3.sqlite_version)"`. Use a Python installation with SQLite 3.39 or newer.
-- A new session secret is generated at restart. Sign in again after restarting and refresh an expired form.
-- For GitHub teamwork see `docs/Team_and_CI.md`. The archive contains local Git history. Real pull requests, team approval and hosted Actions results require your own repository.
-- 
-## Continuous Integration and Quality Assurance
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| Frontend | HTML and CSS |
+| Database | SQLite |
+| Application Server | Waitress |
+| AI Integration | OpenAI Responses API |
+| Offline Generation | Python Rules |
+| Version Control | Git |
+| Repository Platform | GitHub |
+| Continuous Integration | GitHub Actions |
+| Containerization | Docker |
+| Container Management | Docker Compose |
+| Automated Testing | Python unittest |
+| Browser Testing | Selenium |
+| Performance Testing | Apache JMeter |
+| Development Methodology | Agile and Scrum Planning |
+| Development Environment | Windows 11 |
 
-EduTrack uses GitHub Actions to automatically verify
-the application and its quality requirements.
+Python 3.12, 3.13 or 3.14 and SQLite 3.39+
+are supported by the original project instructions.
 
-The CI pipeline includes:
+---
 
-- Python automated testing
-- Selenium user interface testing
-- Docker container verification
-- JMeter performance testing
-- Automated collection of test evidence
+## 6. System Architecture
 
-The first GitHub Actions workflow completed successfully
-on December 24, 2026, in 1 minute and 16 seconds.
+    Teacher / Student
+            |
+            v
+       Web Browser
+            |
+            v
+       Flask Application
+            |
+       +----+------------------+
+       |                       |
+       v                       v
+    SQLite Database       Teaching Tools
+       |                       |
+       v                 +-----+------+
+    Academic Data        |            |
+                         v            v
+                    Offline Rules   GPT API
 
-## Git Branching Strategy
+The application uses server-side authentication,
+authorization and database operations.
+
+The GPT integration is optional.
+
+The main learning management functionality can operate
+without a live external AI connection.
+
+---
+
+## 7. Database Design
+
+EduTrack uses a relational SQLite database.
+
+The database manages:
+
+- User accounts.
+- Students.
+- Courses.
+- Enrollments.
+- Academic grades and feedback.
+- Learning activity and history.
+
+The original schema contains six tables.
+
+Database relationships are enforced using primary keys,
+foreign keys and integrity constraints.
+
+The initial fictional demonstration dataset contains:
+
+| Data Type | Initial Records |
+|---|---:|
+| Students | 8 |
+| Courses | 4 |
+| Enrollments | 15 |
+| Grades | 14 |
+
+Each course contains one short lesson.
+
+Each enrollment supports one current whole-number
+academic mark out of 100.
+
+Record counts may change during demonstrations.
+
+### Entity Relationship Diagram
+
+See:
+
+[EduTrack ERD](docs/EduTrack_ERD.pdf)
+
+### Database Schema
+
+See:
+
+[Database Schema](sql/schema.sql)
+
+---
+
+## 8. SQL Requirements
+
+The project demonstrates relational database operations
+and analytical SQL queries.
+
+Supported SQL concepts include:
+
+- SELECT
+- WHERE
+- SUM
+- AVG
+- COUNT
+- INNER JOIN
+- LEFT JOIN
+- RIGHT JOIN
+- GROUP BY
+- HAVING
+- Primary keys
+- Foreign keys
+- Database constraints
+
+Run the SQL practice demonstrations:
+
+    python practice.py
+
+The practice script uses a separate temporary database.
+
+It prints SQL results and writes examples to out/.
+
+The script does not modify the main classroom database.
+
+SQL reporting queries:
+
+[SQL Reports](sql/reports.sql)
+
+---
+
+## 9. Big Data Export
+
+EduTrack supports structured analytics export.
+
+Teachers can download a ZIP archive containing
+CSV and JSON datasets.
+
+The exported datasets include:
+
+- Students
+- Courses
+- Enrollments
+- Grades
+- Activity
+
+Each dataset is available in both CSV and JSON.
+
+The export therefore contains ten data files.
+
+The export was manually verified during Windows testing.
+
+The grades CSV and JSON files contained matching
+records in the observed export.
+
+These files can support further analysis using:
+
+- Python.
+- Pandas.
+- Microsoft Excel.
+- Database tools.
+- Big Data processing frameworks.
+
+The project demonstrates data export preparation.
+It does not implement a distributed Big Data platform.
+
+Exported IDs and academic scores remain potentially
+sensitive even when names are excluded.
+
+---
+
+## 10. Windows Shortcuts
+
+| File | Purpose |
+|---|---|
+| START_WINDOWS.bat | Start the application |
+| RUN_ALL_TESTS.bat | Run project verification |
+| CHECK_DOCKER.bat | Verify Docker deployment |
+| CHECK_GPT.bat | Attempt live GPT evaluation |
+
+The Windows launcher prepares a project-local
+Python environment.
+
+The complete original distribution includes offline
+packages for ordinary 64-bit Windows CPython
+3.12 to 3.14.
+
+The launcher can attempt online installation when
+compatible offline packages are unavailable.
+
+The GitHub source repository may not include
+the original distribution's offline package cache.
+
+---
+
+## 11. Installation and First Run
+
+### Windows
+
+Extract the complete project archive or obtain
+the project source files.
+
+Open Command Prompt inside the project directory.
+
+Create a virtual environment:
+
+    python -m venv .venv
+
+Activate the environment:
+
+    .venv\Scripts\activate.bat
+
+Install application dependencies:
+
+    python -m pip install -r requirements.txt
+
+Start the application:
+
+    python app.py
+
+Alternatively, double-click:
+
+    START_WINDOWS.bat
+
+Open the application:
+
+http://127.0.0.1:5000/
+
+Keep the application terminal open while using
+the local website.
+
+Stop the application with Ctrl+C.
+
+### Linux or macOS
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python app.py
+
+Open:
+
+http://127.0.0.1:5000/
+
+---
+
+## 12. Demonstration Accounts
+
+The application includes fictional classroom accounts.
+
+| Role | Username | Demo Password |
+|---|---|---|
+| Teacher | teacher | Teach123! |
+| Student | maya | Learn123! |
+| Student without enrollment | hana | Learn123! |
+
+Other fictional student usernames:
+
+- omar
+- lina
+- youssef
+- nora
+- adam
+- salma
+
+These accounts use the same demonstration
+student password.
+
+### Security Warning
+
+These are intentionally published demonstration
+credentials.
+
+They must never be used in a production environment.
+
+Keep the application local and use fictional data.
+
+---
+
+## 13. Suggested Application Demonstration
+
+### Teacher Demonstration
+
+1. Sign in as teacher.
+2. Open Database Systems.
+3. View enrolled students.
+4. Update Maya's grade to 87.
+5. Add educational feedback.
+6. Save the grade.
+7. Open academic reports.
+8. Export analytics.
+9. Open Teaching tools.
+10. Generate an offline quiz draft.
+
+### Student Demonstration
+
+1. Sign out of the teacher account.
+2. Sign in as Maya.
+3. Open the student dashboard.
+4. View the updated academic grade.
+5. Read teacher feedback.
+6. Open Python Basics.
+7. Complete the lesson.
+8. Verify the updated learning progress.
+9. Attempt to access the teacher reports page.
+10. Observe the expected authorization rejection.
+
+These are suggested demonstration steps.
+
+The displayed grades and progress may differ
+if the database was modified during previous runs.
+
+---
+
+## 14. Generative AI Integration
+
+EduTrack implements two educational teaching tools:
+
+1. Quiz generation.
+2. Feedback summarization.
+
+The teacher can select a course, choose a task
+and create a draft.
+
+### Offline Mode
+
+Offline mode uses Python rules.
+
+It does not require an external AI model,
+internet access or API credits for generation.
+
+Offline generation is not GPT-generated content.
+
+### GPT API Mode
+
+The live integration uses the OpenAI Responses API.
+
+API endpoint:
+
+    POST /v1/responses
+
+The configured default model is:
+
+    gpt-5.4-mini
+
+The model can be overridden through OPENAI_MODEL.
+
+The application uses task-specific prompts,
+JSON output requirements, response validation
+and explicit transfer confirmation.
+
+The teacher must review generated content.
+
+Generated drafts do not automatically modify
+academic grades.
+
+---
+
+## 15. Prompt Engineering
+
+The project applies:
+
+- Role assignment.
+- Task-specific instructions.
+- Zero-shot task prompting.
+- JSON formatting examples.
+- Source grounding.
+- Output constraints.
+- Response structure validation.
+- Human oversight.
+
+### Offline Evaluation Results
+
+| Criterion | Quiz | Summary |
+|---|---:|---:|
+| Format and length | 1 | 1 |
+| Source accuracy | 1 | 1 |
+| Privacy | 1 | 1 |
+| Teaching value | 0 | 1 |
+| Total | 3/4 | 4/4 |
+| Percentage | 75% | 100% |
+
+These scores apply to the original offline
+examples, not live GPT responses.
+
+See:
+
+[Prompt Engineering Report](docs/Prompt_Log.md)
+
+---
+
+## 16. Live GPT Verification
+
+The GPT API integration has been implemented.
+
+Simulated API integration tests passed.
+
+A live API execution was attempted during
+Windows verification.
+
+The application displayed:
+
+    Draft failed. Check your model, key, credits
+    or network. No fallback used.
+
+The available API credit balance was $0.00.
+
+Successful live GPT output was not obtained.
+
+The exact provider error was not independently
+established by the displayed message.
+
+The project retains its original OpenAI integration.
+
+Live evaluation remains pending.
+
+### Future Live Verification
+
+Stop the running application if necessary.
+
+Activate the project virtual environment.
+
+Run:
+
+    python gpt_demo.py
+
+For two logged evaluation requests:
+
+    python gpt_demo.py --log
+
+Alternatively, use:
+
+    CHECK_GPT.bat
+
+Enter an approved API key privately.
+
+Live API requests may incur charges.
+
+Never include credentials in source code,
+screenshots, reports or GitHub commits.
+
+A successful evaluation log is expected at:
+
+    out/live-prompts.json
+
+No successful live evaluation file is currently
+claimed.
+
+---
+
+## 17. Software Testing
+
+EduTrack includes multiple software testing levels.
+
+### Automated Python Results
+
+| Testing Category | Tests |
+|---|---:|
+| Unit Testing | 5 |
+| Integration Testing | 6 |
+| Security Testing | 7 |
+| System Testing | 2 |
+| Acceptance Testing | 1 |
+| Total | 21 |
+
+The Windows verification run reported:
+
+    Ran 21 tests
+    OK
+
+All 21 tests passed.
+
+### Execute Python Tests
+
+    python -m unittest discover -s tests -v
+
+### Full Windows Verification
+
+    RUN_ALL_TESTS.bat
+
+The full verification may require internet access,
+Chrome, Java and other testing dependencies.
+
+Results are written under:
+
+    out/checks-*/RESULTS.txt
+
+---
+
+## 18. Selenium Browser Testing
+
+Selenium verifies selected application behavior
+through browser automation.
+
+The documented browser verification contains
+five successful checkpoints.
+
+Install testing dependencies:
+
+    python -m pip install -r requirements-test.txt
+
+Run:
+
+    python tests/ui_selenium.py
+
+The browser script requires Chrome and a
+compatible driver.
+
+Selenium Manager can obtain a compatible driver
+when internet access is available.
+
+CHROME_BINARY and CHROMEDRIVER may be configured
+when necessary.
+
+Do not use Python's -O option because it
+disables browser assertions.
+
+---
+
+## 19. JMeter Performance Testing
+
+Apache JMeter is used for local application
+performance verification.
+
+The documented test contains 110 samples.
+
+The original Linux test recorded:
+
+| Metric | Result |
+|---|---:|
+| Samples | 110 |
+| Mean Response Time | 9 ms |
+| 95th Percentile | 42 ms |
+| Maximum Response Time | 173 ms |
+
+A separate Linux Python 3.14 verification recorded:
+
+| Metric | Result |
+|---|---:|
+| Mean Response Time | 8.2 ms |
+| 95th Percentile | 37 ms |
+| Maximum Response Time | 148 ms |
+
+These are historical environment-specific results.
+
+They must not be presented as Windows measurements.
+
+### Execute JMeter
+
+Install Java and Apache JMeter 5.6.3.
+
+Start the application at the default local port.
+
+Open a second terminal.
+
+Run:
+
+    jmeter -n -t tests/edutrack.jmx -l my-run.jtl
+
+Then:
+
+    python tests/check_load.py my-run.jtl
+
+On Windows, the command may be jmeter.bat.
+
+Use a fresh output filename for each run.
+
+The supplied test plan targets 127.0.0.1.
+
+Existing results can be checked using:
+
+    python tests/check_load.py evidence/load.jtl
+
+---
+
+## 20. Manual Testing
+
+Manual Windows verification covered:
+
+- Invalid login.
+- Student dashboard.
+- Academic grade display.
+- Teacher feedback.
+- Lesson completion.
+- Learning progress updates.
+- Restricted teacher reports.
+- Teacher gradebook.
+- Logout.
+- CSV and JSON exports.
+
+Manual testing complements automated verification.
+
+Detailed results:
+
+[Test Report](docs/Test_Report.md)
+
+---
+
+## 21. Security
+
+EduTrack implements selected defensive application
+and database security controls.
+
+These include:
+
+- Password hashing.
+- Signed sessions.
+- HttpOnly cookies.
+- SameSite cookie configuration.
+- Role-based access control.
+- Student ownership verification.
+- Parameterized SQL.
+- Form token validation.
+- Database integrity constraints.
+- Transaction-based grade updates.
+- Grade history recording.
+- AI transfer confirmation.
+- HTTP security headers.
+
+### Automated Security Results
+
+| Security Test | Result |
+|---|---|
+| Missing Session | PASS |
+| Incorrect Password | PASS |
+| Unauthorized Grade Modification | PASS |
+| Wrong Role or Ownership | PASS |
+| Missing Form Token | PASS |
+| Invalid Database Values | PASS |
+| Unconfirmed GPT Transfer | PASS |
+
+All seven automated security tests passed.
+
+This assessment is limited to the tested controls.
+
+It is not a comprehensive penetration test
+or production security certification.
+
+See:
+
+[Security Report](docs/Security_Report.md)
+
+---
+
+## 22. GitHub Repository
+
+Project repository:
+
+https://github.com/yousseff-88/software
+
+| Property | Details |
+|---|---|
+| Owner | yousseff-88 |
+| Repository | software |
+| Main Branch | main |
+| Visibility | Public |
+| Collaborator | youssefhossam5805-eng |
+
+The project demonstrates actual GitHub
+collaboration through feature branches,
+commits, pull requests, review and merging.
+
+The initial automated publication attempt
+encountered a network connectivity issue.
+
+The source was subsequently published
+through the GitHub web interface.
+
+---
+
+## 23. Git Branching and Collaboration
+
+Actual feature branches:
+
+    main
+      |
+      +-- feature/documentation
+      |
+      +-- feature/testing-documentation
+
+### Pull Request 1
+
+https://github.com/yousseff-88/software/pull/1
+
+Status: Merged.
+
+This pull request demonstrated branching,
+documentation changes and merging.
+
+It was merged before formal collaborator approval.
+
+### Pull Request 2
+
+https://github.com/yousseff-88/software/pull/2
+
+Title:
+
+    Add Windows verification and testing results
+
+| Property | Result |
+|---|---|
+| Documentation Commit | a06e73f |
+| Reviewer | youssefhossam5805-eng |
+| Approval | Recorded |
+| Automated Checks | Passed |
+| Merge Conflicts | None reported |
+| Merge Commit | 685ba61 |
+| Status | Merged and Closed |
+
+The second pull request demonstrated actual
+collaborator approval before merging.
+
+The review concerned documentation changes,
+not an independent review of the entire codebase.
+
+---
+
+## 24. Continuous Integration and Delivery
+
+EduTrack uses GitHub Actions.
+
+Workflow:
+
+    EduTrack CI and delivery
+
+Configuration:
+
+    .github/workflows/ci.yml
+
+The workflow includes:
+
+- Dependency installation.
+- Automated Python tests.
+- SQL practice verification.
+- Selenium browser testing.
+- Docker image building.
+- Application health verification.
+- JMeter performance testing.
+- Test result checking.
+- Artifact upload when configured.
+
+An observed successful GitHub Actions run
+completed in approximately 1 minute and 16 seconds.
+
+PR #2 automated checks also passed.
+
+GitHub Actions:
+
+https://github.com/yousseff-88/software/actions
+
+Continuous integration has been verified.
+
+The project includes delivery-oriented configuration.
+
+A tagged release artifact has not yet been verified.
+
+Automatic public production deployment
+has not been implemented.
+
+---
+
+## 25. Docker Deployment
+
+EduTrack uses Docker and Docker Compose.
+
+Infrastructure configuration:
+
+- Dockerfile
+- compose.yaml
+- .dockerignore
+- requirements.txt
+
+### Start Docker Deployment
+
+Ensure port 5000 is available.
+
+Run:
+
+    docker compose up -d --build
+
+Verify:
+
+    docker compose ps
+
+Open:
+
+http://127.0.0.1:5000/
+
+### Actual Docker Verification
+
+| Property | Result |
+|---|---|
+| Container | manual_source-web-1 |
+| Service | web |
+| Python Version | 3.14 |
+| Container Status | Running |
+| Health Status | Healthy |
+| Host Address | 127.0.0.1 |
+| Host Port | 5000 |
+| Database Status | Ready |
+
+Docker deployment was successfully verified
+on Windows 11.
+
+This is a local deployment, not a public
+production deployment.
+
+### Stop Docker Deployment
+
+    docker compose down
+
+The named classroom volume keeps its database
+separate from the desktop application database.
+
+Do not delete the volume unless intentionally
+resetting its data.
+
+---
+
+## 26. Monitoring and Logging
+
+EduTrack provides an application health endpoint.
+
+    GET /health
+
+Health check:
+
+    curl -i http://127.0.0.1:5000/health
+
+Observed result:
+
+    HTTP/1.1 200 OK
+
+    {"database":"ready","status":"ok"}
+
+### Authentication Checks
+
+    curl -I http://127.0.0.1:5000/
+
+    curl -i http://127.0.0.1:5000/reports
+
+Both unauthenticated requests returned HTTP 302
+and redirected to /login.
+
+### Application Logs
+
+    docker compose logs --tail=30 web
+
+The application records request timestamps,
+HTTP methods, endpoint names, response codes
+and processing times.
+
+### Observed Monitoring Results
+
+| Metric | Result |
+|---|---:|
+| Manual HTTP Checks Passed | 3/3 |
+| Observed Log Requests | 7 |
+| Minimum Processing Time | 0.7 ms |
+| Mean Processing Time | 1.49 ms |
+| Maximum Processing Time | 3.3 ms |
+| HTTP 500 Responses | 0 |
+
+These results describe a small local
+monitoring sample, not a full load test.
+
+External monitoring dashboards, automated
+alerts and centralized logging are not implemented.
+
+See:
+
+[Monitoring Report](docs/Monitoring_Report.md)
+
+---
+
+## 27. Agile and Scrum Planning
+
+EduTrack uses an Agile-inspired development
+and project planning approach.
+
+The proposed Scrum framework includes:
+
+- Product backlog.
+- Sprint planning.
+- Task prioritization.
+- Team responsibilities.
+- Acceptance criteria.
+- Sprint review.
+- Retrospective.
+- Continuous improvement.
+- Definition of Done.
+
+The project includes actual GitHub collaboration
+evidence and a documented Scrum plan.
+
+The proposed Scrum ceremonies should not be
+presented as completed meetings without records.
+
+See:
+
+[Agile and Scrum Plan](docs/Agile_Scrum_Plan.md)
+
+---
+
+## 28. Software Quality Assurance
+
+The project includes a Software Quality
+Assurance framework covering:
+
+- Functional requirements.
+- Quality objectives.
+- Test planning.
+- Test coverage.
+- Security verification.
+- Performance verification.
+- Risk assessment.
+- Defect management.
+- Review procedures.
+- Quality gates.
+- Monitoring.
+- Requirements traceability.
+
+The SQA document distinguishes actual
+verification from proposed future controls.
+
+See:
+
+[SQA Plan](docs/SQA_Plan.md)
+
+---
+
+## 29. Project Structure
+
+    EduTrack/
+    |
+    |-- app.py
+    |-- assistant.py
+    |-- database.py
+    |-- lessons.py
+    |-- practice.py
+    |-- gpt_demo.py
+    |-- launch.py
+    |
+    |-- templates/
+    |-- static/
+    |-- sql/
+    |-- tests/
+    |-- examples/
+    |-- evidence/
+    |-- docs/
+    |
+    |-- .github/
+    |   |-- workflows/
+    |       |-- ci.yml
+    |
+    |-- Dockerfile
+    |-- compose.yaml
+    |-- requirements.txt
+    |-- requirements-test.txt
+    |
+    |-- START_WINDOWS.bat
+    |-- RUN_ALL_TESTS.bat
+    |-- CHECK_DOCKER.bat
+    |-- CHECK_GPT.bat
+    |
+    |-- README.md
+
+Runtime folders such as .venv, data and out
+may be created during local execution.
+
+Private runtime databases, credentials and
+unnecessary generated files must not be published.
+
+---
+
+## 30. Source Code Guide
+
+| File | Purpose |
+|---|---|
+| app.py | Application routes and authorization |
+| database.py | Database operations and exports |
+| assistant.py | Prompt and generation logic |
+| lessons.py | Educational content |
+| practice.py | SQL demonstrations |
+| gpt_demo.py | GPT evaluation utility |
+| sql/schema.sql | Database structure |
+| sql/reports.sql | Analytical SQL queries |
+| templates/ | Application HTML |
+| static/ | Application styling |
+| tests/ | Automated verification |
+| examples/ | Demonstration data and prompts |
+| evidence/ | Verification evidence |
+| docs/ | Technical documentation |
+
+---
+
+## 31. Documentation
+
+| Document | Link |
+|---|---|
+| Entity Relationship Diagram | [ERD](docs/EduTrack_ERD.pdf) |
+| Testing Report | [Test Report](docs/Test_Report.md) |
+| Security Assessment | [Security Report](docs/Security_Report.md) |
+| Prompt Engineering | [Prompt Log](docs/Prompt_Log.md) |
+| Team Collaboration and CI | [Team and CI](docs/Team_and_CI.md) |
+| Agile and Scrum | [Agile Plan](docs/Agile_Scrum_Plan.md) |
+| Software Quality Assurance | [SQA Plan](docs/SQA_Plan.md) |
+| Monitoring and Logging | [Monitoring Report](docs/Monitoring_Report.md) |
+
+New documentation links become available remotely
+after the corresponding files are published.
+
+---
+
+## 32. Verification Evidence
+
+| Evidence | File |
+|---|---|
+| Automated Python Tests | evidence/test-results.txt |
+| Selenium Results | evidence/selenium.txt |
+| JMeter Summary | evidence/load-summary.txt |
+| JMeter Raw Results | evidence/load.jtl |
+| Python 3.14 Verification | evidence/python314/ |
+| Docker Status | evidence/docker-status.txt |
+| Health Check | evidence/health-check.txt |
+| Authentication Check | evidence/authentication-check.txt |
+| Monitoring Logs | evidence/monitoring-logs.txt |
+| GitHub Evidence | evidence/github/ |
+
+Review evidence files for sensitive information
+before publishing them to the public repository.
+
+---
+
+## 33. Troubleshooting
+
+### Python Is Not Recognized
+
+Install Python with its launcher or use python
+instead of py -3 where appropriate.
+
+### Flask Is Missing
+
+Activate the virtual environment.
+
+Run:
+
+    python -m pip install -r requirements.txt
+
+### Port 5000 Is Already in Use
+
+Stop the existing application instance.
+
+Inspect the port:
+
+    netstat -ano | findstr :5000
+
+Identify the listening process before stopping it.
+
+Alternatively, for the desktop application:
+
+    set PORT=5050
+    python app.py
+
+Open:
+
+http://127.0.0.1:5050/
+
+Use -Jport=5050 with JMeter when necessary.
+
+### RIGHT JOIN Does Not Work
+
+Check SQLite:
+
+    python -c "import sqlite3; print(sqlite3.sqlite_version)"
+
+SQLite 3.39 or newer is required.
+
+### Session Expired
+
+Sign in again and refresh the relevant form.
+
+A new session secret may be generated at restart.
+
+### Docker Startup Failure
+
+Check Docker Desktop and ensure port 5000 is free.
+
+Run:
+
+    docker compose ps
+    docker compose logs --tail=30 web
+
+### GPT Draft Failure
+
+Check the configured model, API credentials,
+available credits and network connectivity.
+
+Do not present offline results as live GPT outputs.
+
+---
+
+## 34. Database Reset and Demonstration Data
+
+The first desktop application launch seeds:
+
+    data/edutrack.sqlite
+
+To rehearse from a fresh desktop database:
+
+1. Stop the application.
+2. Rename the database to an unused backup filename.
+3. Keep the backup.
+4. Restart the application.
+
+Do not delete academic records unnecessarily.
+
+Docker uses its own separate named database volume.
+
+The SQL practice script uses a temporary database.
+
+---
+
+## 35. Current Limitations
+
+- Live GPT output remains unverified.
+- Available API credits were unavailable.
+- Offline generation is rule-based.
+- Published demo credentials are unsuitable
+  for production.
+- One teacher role covers all courses.
+- Direct filesystem access could bypass
+  application-level database controls.
+- Comprehensive penetration testing was not performed.
+- External monitoring and automated alerts
+  are not implemented.
+- Public production deployment is not implemented.
+- A tagged release artifact remains unverified.
+- Proposed Scrum ceremonies require actual records
+  before they can be claimed as completed activities.
+
+---
+
+## 36. Future Improvements
+
+Potential improvements include:
+
+- Complete live GPT evaluation.
+- Add unique production user credentials.
+- Implement instructor-specific course permissions.
+- Improve educational question complexity.
+- Introduce advanced analytics.
+- Improve database backup and recovery.
+- Introduce concurrent grade update protection.
+- Add centralized monitoring.
+- Implement automated security alerts.
+- Create a verified versioned release.
+- Introduce production deployment when appropriate.
+
+These are proposed improvements rather than
+completed project features.
+
+---
+
+## 37. AI Usage Declaration
+
+Generative AI assistance was used during project
+development and preparation.
+
+AI assistance supported:
+
+- Software architecture.
+- Source code development.
+- Technical explanations.
+- Troubleshooting.
+- Testing documentation.
+- Security documentation.
+- Prompt engineering.
+- Agile planning.
+- Software Quality Assurance.
+- Monitoring documentation.
+- Report preparation.
+
+Actual verification commands, GitHub activities
+and collaborator review were performed through
+the project environment.
+
+The project team remains responsible for
+understanding, reviewing, testing and presenting
+the implementation.
+
+Offline results, simulated API responses and
+live GPT outputs are distinguished throughout
+the documentation.
+
+No successful live GPT response is claimed.
+
+---
+
+## 38. Final Conclusion
+
+EduTrack demonstrates a functional educational
+application supported by practical software
+engineering concepts.
+
+The project integrates relational databases,
+SQL reporting, academic management, learning
+activity tracking, structured data exports,
+Generative AI integration, software testing,
+security controls, GitHub collaboration,
+continuous integration, Docker deployment
+and application monitoring.
+
+The verified results provide practical evidence
+of the implemented functionality.
+
+The remaining live GPT, production deployment
+and release limitations are documented transparently.
+
+---
+
+---
+
+## 39. Additional Operational Notes
+
+### Windows Verification Utilities
+
+- START_WINDOWS.bat collects initial verification
+  results and setup notes in out/setup.txt.
+- RUN_ALL_TESTS.bat saves verification results
+  under out/checks-*/RESULTS.txt.
+- Full verification may require internet access,
+  Chrome and Java.
+- CHECK_DOCKER.bat uses a separate Compose project.
+  Stop the running desktop application first.
+- CHECK_GPT.bat offers two potentially billable
+  API calls after confirmation.
+
+### Git Branching Policy
 
 - main: Stable project version.
 - feature/*: New features and improvements.
 - fix/*: Bug fixes and security improvements.
 
 Changes should be reviewed through pull requests
-before being merged into the main branch.
+before merging into main.
 
+The feature/final-documentation branch was created
+from the current main branch on December 24, 2026.
+
+### Original Distribution
+
+The original project distribution contains local
+Git history and supporting installation resources.
+
+The public GitHub repository provides the published
+source and actual collaboration evidence.
+
+The DM Sans font is bundled with its OFL license.
+
+### Windows Performance Verification
+
+The Windows verification recorded:
+
+| Metric | Result |
+|---|---:|
+| Automated Python tests | 21/21 |
+| Python test execution time | 8.574 seconds |
+| Selenium checkpoints | 5/5 |
+| JMeter requests | 110 |
+| JMeter error rate | 0% |
+| Mean response time | 17.1 ms |
+| 95th percentile | 172 ms |
+| Acceptance threshold | 1000 ms |
+| Performance result | PASS |
+
+See docs/Test_Report.md for detailed verification
+results and environment-specific measurements.
+
+Live GPT API evaluation remains pending.
+
+These results apply to the tested classroom
+environment and do not establish production readiness.
+
+
+**Project:** EduTrack Learning Management Mini-LMS
+
+**Course:** CCAS.4.3 Software Engineering
+
+**Purpose:** Academic Demonstration
+
+**Application Status:** Functional
+
+**Automated Tests:** 21/21 Passed
+
+**Security Tests:** 7/7 Passed
+
+**GitHub CI:** Passed
+
+**Docker:** Healthy During Verification
+
+**Live GPT:** Pending
+
+**Repository:**
+
+https://github.com/yousseff-88/software
+
+---
+
+End of README
