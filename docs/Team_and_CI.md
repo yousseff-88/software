@@ -9,6 +9,25 @@
 
 ---
 
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Release and collaboration update
+
+PR #3 (final documentation and verification evidence) received approval before merging into main at `e0d6b67`. Main workflow run #9 passed; tagged workflow run #10 for v1.0.0 passed and produced release and load artifacts. The release archive was independently extracted and its 21 tests passed on Windows. Links: https://github.com/yousseff-88/software/pull/3 and https://github.com/yousseff-88/software/releases/tag/v1.0.0. Run #10: https://github.com/yousseff-88/software/actions/runs/51787461680. A Node.js 20 action deprecation warning remains a maintenance issue.
+
+The new branch `feature/groq-ai-integration` was cloned into a separate workspace with its own virtual environment. Source changes and evidence are local; no new commit, PR approval, merge or v1.1.0 release is claimed. Planned next steps: finish security tests, rebuild Docker, review staged files for secrets, open a PR, obtain peer review, pass CI, merge and verify tagged artifacts.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
+
 ## 1. Executive Summary
 
 EduTrack uses Git and GitHub to support version control,
@@ -846,3 +865,52 @@ separate activities or future improvements.
 **New Documentation Publication: Pending**
 
 **End of Report**
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### CI/CD readiness
+
+The existing GitHub Actions workflow supports Python 3.14,
+automatic unittest discovery, offline AI checks, Selenium,
+Docker Compose, JMeter and tagged release packaging.
+
+The workflow packages committed source using git archive.
+No workflow modification is currently required.
+
+The new development branch still requires hosted CI execution,
+collaborative review and release approval.

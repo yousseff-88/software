@@ -1,0 +1,2 @@
+NAME                    IMAGE                 COMMAND           SERVICE   CREATED         STATUS                   PORTS
+edutrack-ai-dev-web-1   edutrack-ai-dev-web   "python app.py"   web       3 minutes ago   Up 3 minutes (healthy)   127.0.0.1:5052->5000/tcp

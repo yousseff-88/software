@@ -10,6 +10,32 @@
 
 **Documentation date:** 24 December 2026
 
+
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Updated quality gates
+
+| Metric | Current evidence |
+|---|---|
+| Python regression tests | 41/41 passed |
+| Live Groq tasks | Quiz and summary succeeded |
+| Manual prompt comparison | 85% baseline; 99% refined; proposed target 95% |
+| Dedicated Groq route security tests | Pending |
+| Post-refinement Docker and CI checks | Pending |
+| Instructor acceptance | Unconfirmed |
+
+The earlier OpenAI credit blocker remains for that provider, but Groq enabled live evaluation. Residual risks include unsupported AI claims, provider limits, privacy, model changes and instructor acceptance. The manual score is not a production quality guarantee. Keep teacher review mandatory and require final regression, security, CI and peer approval before release.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
 ## 1. Introduction
 
 This Software Quality Assurance plan defines the quality objectives, verification procedures, review activities, risk management strategies and acceptance criteria for EduTrack.
@@ -664,3 +690,51 @@ The Software Quality Assurance plan establishes measurable quality targets, revi
 Remaining limitations are documented transparently. Successful live GPT evaluation and production-level security are not claimed.
 
 The application is suitable for continued classroom verification and preparation for the final project demonstration.
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### Updated quality assessment
+
+All planned local regression, browser and performance acceptance
+criteria were met.
+
+The intermittent ChromeDriver synchronization error is recorded as
+a test reliability limitation. Three subsequent runs passed.
+
+Release approval remains conditional on hosted CI and independent
+verification of the packaged release.

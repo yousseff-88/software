@@ -269,41 +269,119 @@ def create_app(db_path=None):
             export_zip(g.db), as_attachment=True, download_name="EduTrack_Analytics.zip"
         )
 
+
     @app.route("/studio", methods=["GET", "POST"])
     def studio():
         teacher_only()
         courses = courses_for_user()
+
         cid = request.values.get("course", 1, type=int)
-        course = next((c for c in courses if c["id"] == cid), None)
+
+        course = next(
+            (c for c in courses if c["id"] == cid),
+            None
+        )
+
         if not course:
             abort(404)
+
         kind = request.form.get("kind", "quiz")
+
         if kind not in assistant.PROMPTS:
             abort(400)
-        live = request.form.get("mode") == "live"
+
+        mode = request.form.get("mode", "offline")
+
+        # Preserve compatibility with original OpenAI tests.
+        if mode == "live":
+            mode = "openai"
+
+        if mode not in ("offline", "openai", "groq"):
+            abort(400, "Unsupported AI provider.")
+
+        live = mode != "offline"
+        provider = mode if live else "openai"
+
+        openai_ready = bool(
+            os.getenv("OPENAI_API_KEY", "").strip()
+        )
+
+        groq_ready = bool(
+            os.getenv("GROQ_API_KEY", "").strip()
+        )
+
+        provider_ready = {
+            "offline": True,
+            "openai": openai_ready,
+            "groq": groq_ready
+        }
+
+        provider_labels = {
+            "offline": "Offline",
+            "openai": "OpenAI GPT API",
+            "groq": "Groq GPT-OSS"
+        }
+
         draft = None
+
         notes = [
             r[0]
             for r in g.db.execute(
                 """SELECT g.feedback FROM grades g
-                 JOIN enrollments e ON e.id=g.enrollment_id WHERE e.course_id=? AND g.feedback!=''
+                 JOIN enrollments e ON e.id=g.enrollment_id
+                 WHERE e.course_id=? AND g.feedback!=''
                  ORDER BY e.id""",
                 (cid,),
             )
         ]
+
         if request.method == "POST":
-            content = LESSONS[course["code"]][2] if kind == "quiz" else notes
+
+            content = (
+                LESSONS[course["code"]][2]
+                if kind == "quiz"
+                else notes
+            )
+
             if not content:
-                flash("Add feedback to at least one grade first.")
+                flash(
+                    "Add feedback to at least one grade first."
+                )
+
             elif live and request.form.get("consent") != "yes":
-                flash("Confirm the material is safe to send before using GPT.")
+                flash(
+                    "Confirm the material is safe to send "
+                    "before using GPT."
+                )
+
+            elif live and not provider_ready[mode]:
+                flash(
+                    "The selected AI provider is not configured. "
+                    "Set its API key or choose offline."
+                )
+
             else:
                 try:
-                    draft = assistant.generate(kind, content, live)
-                except (OSError, ValueError, KeyError, TypeError):
-                    flash(
-                        "No usable GPT draft. Check the key, network and model, or choose offline."
+                    draft = assistant.generate(
+                        kind,
+                        content,
+                        live=live,
+                        provider=provider
                     )
+
+                except (
+                    OSError,
+                    ValueError,
+                    KeyError,
+                    TypeError,
+                    IndexError,
+                    AttributeError
+                ):
+                    flash(
+                        "No usable GPT draft. Check the key, "
+                        "network and model, or choose offline."
+                    )
+
         return render_template(
             "studio.html",
             courses=courses,
@@ -312,8 +390,14 @@ def create_app(db_path=None):
             live=live,
             draft=draft,
             notes=notes,
-            ready=bool(os.getenv("OPENAI_API_KEY")),
+            ready=openai_ready,
+            mode=mode,
+            provider=provider,
+            provider_label=provider_labels[mode],
+            openai_ready=openai_ready,
+            groq_ready=groq_ready
         )
+
 
     return app
 

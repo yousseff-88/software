@@ -16,6 +16,25 @@
 
 ---
 
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Isolated AI development environment
+
+On 25 December 2026, Docker Engine 29.10.2 and Compose 5.8.1 were verified. The separate project `edutrack-ai-dev` ran `edutrack-ai-dev-web-1` on host loopback port 5052 mapped to container port 5000, with its own classroom volume. Compose validation and build succeeded; the container was healthy and `/health` returned HTTP 200 with `{"database":"ready","status":"ok"}`. Both external keys were unset for this container; offline quiz and summary worked. The local live Groq launcher used port 5051 separately. Evidence: `../evidence/groq-integration/docker-status.txt`, `health-check.txt` and `docker-logs.txt`.
+
+The initial integration checks predate prompt refinement. Rebuild and final CI verification remain pending. Health checks are not live AI latency measurements or a load test. No public deployment, centralized monitoring or alerting is claimed.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
+
 ## 1. Executive Summary
 
 EduTrack implements application monitoring, request logging,
@@ -1127,3 +1146,56 @@ potential future improvements.
 **GitHub Publication Status: Pending**
 
 **End of Report**
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### Updated runtime monitoring
+
+The isolated Docker development instance was verified on
+127.0.0.1:5052. Its health endpoint reported a ready database
+and an operational application.
+
+Final Docker evidence is stored in:
+
+- `evidence/groq-integration/final-docker-status.txt`
+- `evidence/groq-integration/final-health-check.txt`
+- `evidence/groq-integration/final-authentication-check.txt`
+- `evidence/groq-integration/final-docker-logs.txt`
+
+These checks demonstrate local runtime health, not continuous
+production monitoring or a service availability guarantee.
