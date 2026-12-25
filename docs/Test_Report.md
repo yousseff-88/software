@@ -166,6 +166,25 @@ Windows test machine.
 
 ---
 
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Fourth run — AI development branch, 25 December 2026
+
+The clean branch baseline passed 21/21 tests. Ten mocked Groq backend tests were added, and all 31 tests passed after prompt refinement. The original 21 include seven security tests; the ten additional tests are not all security tests. Evidence: `../evidence/groq-integration/automated-tests.txt` and `refined-automated-tests.txt`.
+
+Live Groq quiz and summary succeeded on fictional inputs, with no automatic fallback. Manual comparison scores were 80/100 and 90/100 before refinement, 100/100 and 98/100 after refinement. The initial isolated Docker container was healthy and offline quiz/summary worked. Dedicated Groq route security tests, post-refinement Docker rebuild and Selenium/JMeter subsequently passed. Hosted CI for the new branch remains pending. Earlier performance measurements apply only to their recorded environments. The v1.0.0 tagged artifact was independently tested (21/21); v1.1.0 is not released.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
+
 ## Final verification update - 24 December 2026
 
 ### GitHub collaboration and continuous integration
@@ -298,3 +317,61 @@ development, automated continuous integration,
 containerized execution and basic application monitoring.
 
 All outstanding limitations are documented transparently.
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### Final JMeter measurements
+
+| Operation | Samples | Mean ms | p95 ms | Maximum ms |
+|---|---:|---:|---:|---:|
+| Login form | 5 | 67.2 | 295 | 295 |
+| Sign in | 5 | 158.2 | 205 | 205 |
+| Dashboard | 50 | 10.6 | 21 | 23 |
+| Read lesson | 50 | 9.2 | 17 | 22 |
+| Overall | 110 | 19.3 | 129 | 295 |
+
+Evidence:
+
+- `evidence/groq-integration/final-security-tests.txt`
+- `evidence/groq-integration/final-selenium-tests.txt`
+- `evidence/groq-integration/selenium-repeat-2.txt`
+- `evidence/groq-integration/selenium-repeat-3.txt`
+- `evidence/groq-integration/performance/load-results.jtl`
+- `evidence/groq-integration/performance/performance-summary.txt`
+
+Both JMeter and the results validation script returned exit code 0.

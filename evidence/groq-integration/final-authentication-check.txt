@@ -1,0 +1,24 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100    199 100    199   0      0  26476      0                              0
+100    199 100    199   0      0  24516      0                              0
+100    199 100    199   0      0  23242      0                              0
+HTTP/1.1 302 FOUND
+Cache-Control: no-store
+Content-Length: 199
+Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+Content-Type: text/html; charset=utf-8
+Date: Fri, 25 Dec 2026 16:33:48 GMT
+Location: /login
+Server: waitress
+Vary: Cookie
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+<!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="/login">/login</a>. If not, click the link.

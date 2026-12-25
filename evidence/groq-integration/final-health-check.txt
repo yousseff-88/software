@@ -1,0 +1,19 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     35 100     35   0      0   5183      0                              0
+100     35 100     35   0      0   4739      0                              0
+100     35 100     35   0      0   4435      0                              0
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 35
+Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+Content-Type: application/json
+Date: Fri, 25 Dec 2026 16:33:43 GMT
+Server: waitress
+Vary: Cookie
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"database":"ready","status":"ok"}

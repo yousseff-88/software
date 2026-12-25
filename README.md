@@ -3,9 +3,50 @@
 **CCAS.4.3 Software Engineering**
 **Project 4: Online Learning and Student Performance**
 **Academic Year: 2026/2027**
-**Version: 1.0**
+**Version: 1.1.0 development (not released)**
 
 ---
+
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Run the new AI tools on Windows
+
+From the development project directory, activate the virtual environment and install requirements if needed:
+
+```cmd
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python groq_demo.py
+```
+
+Enter the Groq key privately at the hidden prompt. Open http://127.0.0.1:5051, sign in as the demo teacher, open Teaching Tools, select the course and task, select Groq GPT-OSS, confirm the source material is safe to send, and create a draft. Review the result before educational use. Never commit API keys. Offline mode needs no key; the existing `python gpt_demo.py` launcher remains for OpenAI.
+
+For a repeatable live evaluation, stop the local server and run `python groq_demo.py --log`. Enter the key privately and type YES only after reviewing the fictional input and provider allowance. This makes two external requests and writes `out/groq-live-prompts.json`; preserve existing logs before rerunning. No further live requests are required for the completed comparison. Provider limits and charges depend on the account.
+
+Run `python -m unittest discover -s tests -v` for regression tests. The latest documented result is 41/41 passed. See [AI evaluation](evidence/groq-integration/prompt-evaluation.md) and [Prompt Log](docs/Prompt_Log.md).
+
+For isolated offline Docker verification, use:
+
+```cmd
+set EDUTRACK_PORT=5052
+set GROQ_API_KEY=
+set OPENAI_API_KEY=
+docker compose -p edutrack-ai-dev up -d --build --wait
+curl -i http://127.0.0.1:5052/health
+```
+
+The initial integration container was healthy; a rebuild after prompt refinement and new CI execution remain pending. The original release v1.0.0 was published and its tagged CI artifact independently extracted and tested (21/21 tests). The new release v1.1.0 is planned, not published.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
 
 ## 1. Project Overview
 
@@ -1446,3 +1487,47 @@ https://github.com/yousseff-88/software
 ---
 
 End of README
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### Latest development verification
+
+The current development branch has completed local functional,
+security, browser and performance verification.
+
+See `evidence/groq-integration/` for supporting evidence.

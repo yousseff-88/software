@@ -1,0 +1,36 @@
+test_correct_endpoint_and_model (test_groq.GroqIntegrationTests.test_correct_endpoint_and_model) ... ok
+test_empty_choices_rejected (test_groq.GroqIntegrationTests.test_empty_choices_rejected) ... ok
+test_groq_quiz_generation (test_groq.GroqIntegrationTests.test_groq_quiz_generation) ... ok
+test_groq_summary_generation (test_groq.GroqIntegrationTests.test_groq_summary_generation) ... ok
+test_invalid_json_rejected (test_groq.GroqIntegrationTests.test_invalid_json_rejected) ... ok
+test_invalid_quiz_structure (test_groq.GroqIntegrationTests.test_invalid_quiz_structure) ... ok
+test_missing_groq_key (test_groq.GroqIntegrationTests.test_missing_groq_key) ... ok
+test_network_timeout_no_fallback (test_groq.GroqIntegrationTests.test_network_timeout_no_fallback) ... ok
+test_offline_mode_no_external_request (test_groq.GroqIntegrationTests.test_offline_mode_no_external_request) ... ok
+test_unsupported_provider (test_groq.GroqIntegrationTests.test_unsupported_provider) ... ok
+test_teacher_enrolls_and_student_receives_grade (test_project.Acceptance.test_teacher_enrolls_and_student_receives_grade) ... ok
+test_duplicate_enrollment (test_project.Integration.test_duplicate_enrollment) ... ok
+test_export_formats (test_project.Integration.test_export_formats) ... ok
+test_gpt_timeout (test_project.Integration.test_gpt_timeout) ... ok
+test_join_and_aggregate (test_project.Integration.test_join_and_aggregate) ... ok
+test_two_mocked_gpt_calls (test_project.Integration.test_two_mocked_gpt_calls) ... ok
+test_update_and_audit (test_project.Integration.test_update_and_audit) ... ok
+test_anonymous_denied (test_project.Security.test_anonymous_denied) ... ok
+test_bad_login_and_hash (test_project.Security.test_bad_login_and_hash) ... ok
+test_grade_missing_token (test_project.Security.test_grade_missing_token) ... ok
+test_invalid_mark_and_foreign_key (test_project.Security.test_invalid_mark_and_foreign_key) ... ok
+test_no_consent_no_request (test_project.Security.test_no_consent_no_request) ... ok
+test_student_grade_unchanged (test_project.Security.test_student_grade_unchanged) ... ok
+test_student_scope (test_project.Security.test_student_scope) ... ok
+test_both_offline_drafts_and_empty_feedback (test_project.System.test_both_offline_drafts_and_empty_feedback) ... ok
+test_health_and_logout (test_project.System.test_health_and_logout) ... ok
+test_bad_marks (test_project.Unit.test_bad_marks) ... ok
+test_boundaries (test_project.Unit.test_boundaries) ... ok
+test_extract_summary (test_project.Unit.test_extract_summary) ... ok
+test_invalid_model_reply (test_project.Unit.test_invalid_model_reply) ... ok
+test_quiz_answer_keys (test_project.Unit.test_quiz_answer_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 10.823s
+
+OK

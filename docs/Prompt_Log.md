@@ -6,9 +6,43 @@
 **Original Assessment:** December 20, 2026
 **Updated Assessment:** December 24, 2026
 **Version:** 2.0
-**Status:** Implementation Verified; Live API Evaluation Pending
+**Status:** Groq live evaluation completed; final branch verification pending
 
 ---
+
+## Current status — 25 December 2026 (v1.1.0 development)
+
+This update supersedes earlier status statements in the historical v1.0 documentation below. The original OpenAI-hosted API attempt was unsuccessful; the optional Groq integration now successfully generates live quiz and feedback drafts using the configured `openai/gpt-oss-120b` model. This is an OpenAI-developed open-weight model hosted by Groq, not the official OpenAI-hosted API. Instructor acceptance remains unconfirmed. Offline rules and the original OpenAI provider remain available. No silent fallback is used.
+
+The development branch is `feature/groq-ai-integration`. The original v1.0.0 release remains intact. The new branch has not yet been approved, merged or released. Final academic report and presentation are not started.
+
+### Live prompt engineering experiment
+
+On 25 December 2026, the Groq connection returned HTTP 200. Live quiz and summary generation succeeded in the teacher interface and in two logged comparison runs. Each comparison used the same fictional DB101 glossary and five feedback notes. The baseline and refined logs preserve the exact instructions, inputs, outputs, configured model and timestamps.
+
+| Criterion (20 points each) | Baseline quiz | Refined quiz | Baseline summary | Refined summary |
+|---|---:|---:|---:|---:|
+| Factual accuracy | 20 | 20 | 15 | 20 |
+| Relevance | 20 | 20 | 20 | 20 |
+| Correctness | 10 | 20 | 15 | 18 |
+| Formatting | 20 | 20 | 20 | 20 |
+| Educational usefulness | 10 | 20 | 20 | 20 |
+| Total | 80 | 100 | 90 | 98 |
+
+The manually assigned average increased from 85% to 99% (14 percentage points). This is a small paired example comparison, not a general accuracy estimate or independent assessment. The earlier offline four-point rubric is historical and not directly comparable.
+
+The baseline quiz asked for terms while offering definitions in two questions. The refined prompt requires glossary terms as choices, distinct questions and correct zero-based indices. The refined summary prompt requires class-level observations, accurate counts, source grounding, no invented submissions and one actionable next step within 60 words. It includes an illustrative counting example, not a fine-tuning dataset. The refined summary still slightly conflates repeated practice with a separate review recommendation. Teacher review remains pending in the logs.
+
+Techniques: role assignment, explicit constraints, source grounding, illustrative examples, JSON formatting and self-check instructions. No model fine-tuning was performed. Structural validation is not factual validation. No formal latency or token-usage benchmark was performed.
+
+Evidence: `../evidence/groq-integration/groq-baseline-prompts.json`, `groq-refined-prompts.json`, `prompt-evaluation.md`, and `refined-automated-tests.txt` in the same evidence directory. Reproduce using `python groq_demo.py --log` with a private key and explicit consent; archive prior output first. The provider uses the Groq chat completions endpoint, JSON-object response format and environment variables `GROQ_API_KEY` and `GROQ_MODEL`. The original OpenAI Responses API remains separate.
+
+---
+
+## Historical documentation — original assessment (20–24 December 2026)
+
+The following original sections are retained for traceability. Their status tables, instructions and conclusions describe the earlier version; where they differ, the current update above takes precedence.
+
 
 ## 1. Executive Summary
 
@@ -1081,3 +1115,61 @@ and does not claim successful live model execution.
 **AI Usage Declaration: Documented**
 
 **End of Report**
+
+## Final local verification - 25 December 2026
+
+The following results supersede earlier pending local verification
+statements for v1.1.0 development. Historical v1.0.0 results are retained.
+
+| Verification | Result |
+|---|---|
+| Original automated tests | 21/21 passed |
+| Groq backend tests | 10/10 passed |
+| Groq web integration tests | 10/10 passed |
+| Total automated tests | 41/41 passed |
+| Selenium browser checkpoints | 5/5 passed |
+| Selenium repeat runs | Three consecutive successful runs |
+| Docker container | Healthy |
+| Database health check | Ready |
+| JMeter samples | 110/110 successful |
+| JMeter failed samples | 0 |
+| Mean response time | 19.3 ms |
+| Overall p95 response time | 129 ms |
+| Maximum response time | 295 ms |
+| Local p95 acceptance target | At most 1000 ms |
+| Performance acceptance | PASS |
+
+Selenium initially encountered a ChromeDriver document synchronization
+error. Three subsequent complete runs passed without changing the test
+assertions. Intermittent browser automation instability remains possible.
+
+JMeter measured five separate local sessions using the same fictional
+student account. It did not measure live AI latency, production capacity
+or concurrent grade modifications.
+
+Hosted CI execution, pull request approval, the v1.1.0 release and
+independent release verification remain pending.
+
+Groq hosts the OpenAI-developed GPT-OSS model. Instructor acceptance
+of this alternative to the OpenAI-hosted API remains unconfirmed.
+
+### Final AI regression verification
+
+The refined prompts remain unchanged.
+
+Manual prompt evaluation results:
+
+| Task | Baseline | Refined |
+|---|---:|---:|
+| Quiz generation | 80/100 | 100/100 |
+| Feedback summarization | 90/100 | 98/100 |
+| Average | 85/100 | 99/100 |
+
+The average manual rubric score increased by 14 percentage points.
+This is a small fictional-data evaluation, not a statistically
+validated model accuracy measurement.
+
+The final automated suite passed all 41 tests, including mocked
+Groq backend and web integration checks.
+
+No additional live API requests were required for these final tests.

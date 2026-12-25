@@ -1,0 +1,121 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798218463128,295,Login form,200,OK,5 separate student sessions 1-1,text,true,,2225,124,1,1,http://127.0.0.1:5052/login,288,0,36
+1798218463460,9,Login form,200,OK,5 separate student sessions 1-2,text,true,,2225,124,2,2,http://127.0.0.1:5052/login,9,0,2
+1798218463432,205,Sign in,200,OK,5 separate student sessions 1-1,text,true,,6377,715,2,2,http://127.0.0.1:5052/,167,0,0
+1798218463432,167,Sign in-0,302,FOUND,5 separate student sessions 1-1,text,true,,802,429,2,2,http://127.0.0.1:5052/login,167,0,0
+1798218463602,35,Sign in-1,200,OK,5 separate student sessions 1-1,text,true,,5575,286,2,2,http://127.0.0.1:5052/,35,0,0
+1798218463472,175,Sign in,200,OK,5 separate student sessions 1-2,text,true,,6377,715,3,3,http://127.0.0.1:5052/,165,0,0
+1798218463472,165,Sign in-0,302,FOUND,5 separate student sessions 1-2,text,true,,802,429,3,3,http://127.0.0.1:5052/login,165,0,0
+1798218463638,9,Sign in-1,200,OK,5 separate student sessions 1-2,text,true,,5575,286,3,3,http://127.0.0.1:5052/,9,0,0
+1798218463643,12,Login form,200,OK,5 separate student sessions 1-3,text,true,,2225,124,3,3,http://127.0.0.1:5052/login,12,0,4
+1798218463740,7,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,3,3,http://127.0.0.1:5052/,7,0,0
+1798218463750,7,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,3,3,http://127.0.0.1:5052/,7,0,0
+1798218463656,129,Sign in,200,OK,5 separate student sessions 1-3,text,true,,6377,715,3,3,http://127.0.0.1:5052/,123,0,0
+1798218463656,123,Sign in-0,302,FOUND,5 separate student sessions 1-3,text,true,,802,429,3,3,http://127.0.0.1:5052/login,123,0,0
+1798218463780,5,Sign in-1,200,OK,5 separate student sessions 1-3,text,true,,5575,286,3,3,http://127.0.0.1:5052/,5,0,0
+1798218463840,9,Login form,200,OK,5 separate student sessions 1-4,text,true,,2225,124,4,4,http://127.0.0.1:5052/login,9,0,3
+1798218463849,19,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,4,4,http://127.0.0.1:5052/courses/1,19,0,0
+1798218463858,13,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,4,4,http://127.0.0.1:5052/courses/1,13,0,0
+1798218463887,7,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,4,4,http://127.0.0.1:5052/,6,0,0
+1798218463850,129,Sign in,200,OK,5 separate student sessions 1-4,text,true,,6377,715,4,4,http://127.0.0.1:5052/,116,0,0
+1798218463850,116,Sign in-0,302,FOUND,5 separate student sessions 1-4,text,true,,802,429,4,4,http://127.0.0.1:5052/login,116,0,0
+1798218463967,12,Sign in-1,200,OK,5 separate student sessions 1-4,text,true,,5575,286,4,4,http://127.0.0.1:5052/,12,0,0
+1798218463970,15,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,4,4,http://127.0.0.1:5052/,15,0,0
+1798218463973,13,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,4,4,http://127.0.0.1:5052/,13,0,0
+1798218463995,5,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,4,4,http://127.0.0.1:5052/courses/1,5,0,0
+1798218464034,11,Login form,200,OK,5 separate student sessions 1-5,text,true,,2225,124,5,5,http://127.0.0.1:5052/login,10,0,3
+1798218464081,12,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,12,0,0
+1798218464086,11,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,10,0,0
+1798218464089,11,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,11,0,0
+1798218464101,11,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,10,0,0
+1798218464046,153,Sign in,200,OK,5 separate student sessions 1-5,text,true,,6377,715,5,5,http://127.0.0.1:5052/,147,0,0
+1798218464046,147,Sign in-0,302,FOUND,5 separate student sessions 1-5,text,true,,802,429,5,5,http://127.0.0.1:5052/login,147,0,0
+1798218464193,6,Sign in-1,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,6,0,0
+1798218464201,11,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218464201,17,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,17,0,0
+1798218464202,21,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,21,0,0
+1798218464217,10,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,10,0,0
+1798218464308,7,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,7,0,0
+1798218464323,7,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,7,0,0
+1798218464323,10,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,10,0,0
+1798218464338,8,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464338,10,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,10,0,0
+1798218464431,8,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464447,8,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464447,12,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,12,0,0
+1798218464461,7,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,7,0,0
+1798218464461,11,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218464554,9,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,8,0,0
+1798218464569,8,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464569,11,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218464585,6,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,6,0,0
+1798218464585,8,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,8,0,0
+1798218464679,6,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,6,0,0
+1798218464679,9,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,9,0,0
+1798218464694,8,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464694,9,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,9,0,0
+1798218464709,6,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,6,0,0
+1798218464788,7,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,7,0,0
+1798218464804,5,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218464819,8,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464819,11,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218464819,14,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,14,0,0
+1798218464898,5,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218464914,5,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,5,0,0
+1798218464929,7,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,7,0,0
+1798218464945,8,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218464945,8,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218465008,7,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,7,0,0
+1798218465024,5,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218465039,6,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,6,0,0
+1798218465070,10,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,10,0,0
+1798218465070,11,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218465117,5,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218465132,6,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,5,0,0
+1798218465147,6,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,6,0,0
+1798218465194,7,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,7,0,0
+1798218465194,9,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,9,0,0
+1798218465225,6,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,6,0,0
+1798218465240,7,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,7,0,0
+1798218465256,5,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218465317,13,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,13,0,0
+1798218465317,14,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,14,0,0
+1798218465333,11,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,11,0,0
+1798218465348,6,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,6,0,0
+1798218465363,8,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,8,0,0
+1798218465441,7,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,7,0,0
+1798218465441,8,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,8,0,0
+1798218465456,6,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,6,0,0
+1798218465471,6,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,6,0,0
+1798218465487,5,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,5,0,0
+1798218465563,12,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,12,0,0
+1798218465563,12,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,12,0,0
+1798218465563,15,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,15,0,0
+1798218465579,5,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,5,0,0
+1798218465594,7,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,7,0,0
+1798218465688,11,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,11,0,0
+1798218465688,13,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,13,0,0
+1798218465688,21,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,21,0,0
+1798218465688,22,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,22,0,0
+1798218465703,10,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,10,0,0
+1798218465813,11,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,11,0,0
+1798218465813,17,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,5,5,http://127.0.0.1:5052/,17,0,0
+1798218465813,18,Dashboard,200,OK,5 separate student sessions 1-1,text,true,,5575,286,5,5,http://127.0.0.1:5052/,18,0,0
+1798218465813,23,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,5,5,http://127.0.0.1:5052/,23,0,0
+1798218465828,11,Dashboard,200,OK,5 separate student sessions 1-2,text,true,,5575,286,5,5,http://127.0.0.1:5052/,11,0,0
+1798218465937,13,Read lesson,200,OK,5 separate student sessions 1-1,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,13,0,0
+1798218465937,13,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,5,5,http://127.0.0.1:5052/,13,0,0
+1798218465937,14,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,5,5,http://127.0.0.1:5052/courses/1,14,0,0
+1798218465952,10,Read lesson,200,OK,5 separate student sessions 1-2,text,true,,2710,295,4,4,http://127.0.0.1:5052/courses/1,10,0,0
+1798218465952,9,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,4,4,http://127.0.0.1:5052/courses/1,9,0,0
+1798218466061,8,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,3,3,http://127.0.0.1:5052/courses/1,8,0,0
+1798218466061,11,Dashboard,200,OK,5 separate student sessions 1-3,text,true,,5575,286,3,3,http://127.0.0.1:5052/,11,0,0
+1798218466076,6,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,3,3,http://127.0.0.1:5052/,6,0,0
+1798218466184,13,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,3,3,http://127.0.0.1:5052/,13,0,0
+1798218466184,13,Read lesson,200,OK,5 separate student sessions 1-3,text,true,,2710,295,3,3,http://127.0.0.1:5052/courses/1,13,0,0
+1798218466184,17,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,2,2,http://127.0.0.1:5052/courses/1,17,0,0
+1798218466308,11,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,2,2,http://127.0.0.1:5052/courses/1,11,0,0
+1798218466308,11,Dashboard,200,OK,5 separate student sessions 1-4,text,true,,5575,286,2,2,http://127.0.0.1:5052/,11,0,0
+1798218466433,9,Read lesson,200,OK,5 separate student sessions 1-4,text,true,,2710,295,2,2,http://127.0.0.1:5052/courses/1,9,0,0
+1798218466433,12,Dashboard,200,OK,5 separate student sessions 1-5,text,true,,5575,286,1,1,http://127.0.0.1:5052/,12,0,0
+1798218466560,5,Read lesson,200,OK,5 separate student sessions 1-5,text,true,,2710,295,1,1,http://127.0.0.1:5052/courses/1,5,0,0

@@ -1,0 +1,42 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Runtime database
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated output
+out/
+*.log
+
+# Local backups
+*.bak
+markdown_backups/
+markdown_backups_stage2/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+Desktop.ini
